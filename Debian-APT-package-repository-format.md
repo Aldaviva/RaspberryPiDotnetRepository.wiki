@@ -85,7 +85,7 @@ The entries in this text file are a superset of the control metadata text from e
 *❗ = required*
 
 <dl>
-<dt><a href="#control-package-metadata-file">All fields from <code>control</code></a> ❗</dt><dd>Include all of the fields from <a href="#control-package-metadata-file">./control</a> inside each <code>.deb</code> file's <code>control.tar.gz</code></dd>
+<dt><a href="#control-package-metadata-file">All fields from <code>control</code></a> ❗</dt><dd>Include all of the fields from <a href="#control-package-metadata-file"><code>./control</code></a> inside each <code>.deb</code> file's <code>control.tar.gz</code></dd>
 <dt><a href="https://wiki.debian.org/DebianRepository/Format#Filename">Filename</a> ❗</dt><dd>path to the <code>.deb</code> file, relative to the repository root, separated by forward slashes (such as <code>packages/dotnet-runtime-8.0.8-0-armhf.deb</code>)</dd>
 <dt><a href="https://wiki.debian.org/DebianRepository/Format#Size.2C_MD5sum.2C_SHA1.2C_SHA256.2C_SHA512">SHA256</a> ❗</dt><dd>Lowercase SHA-256 hash of the <code>.deb</code> file</dd>
 <dt><a href="https://wiki.debian.org/DebianRepository/Format#Size.2C_MD5sum.2C_SHA1.2C_SHA256.2C_SHA512">Size</a> ❗</dt><dd>File size of the <code>.deb</code> file, in bytes, with no separators (unlike <code>Installed-Size</code>, which is in kilobytes)</dd>
