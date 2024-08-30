@@ -112,6 +112,26 @@ Version: 8.0.8-0
 Filename: packages/dotnet-runtime-8.0.8-0-armhf.deb
 Size: 29350430
 SHA256: 96b9391674b36ddb5c9a3367058c6fd7c31501c336727cc95f3d014fedda4586
+
+Architecture: armhf
+Depends: dotnet-runtime-8.0 (= 8.0.8-0)
+Description: ASP.NET Core runtime
+ The ASP.NET Core runtime contains everything needed to run .NET web applications. It includes a high performance Virtual Machine as well as the framework libraries used by .NET applications.
+ .
+ ASP.NET Core is a fast, lightweight, and modular platform for creating cross platform applications that work on GNU/Linux, Mac OS, and Windows.
+ .
+ It particularly focuses on creating console applications, web applications, and microservices.
+Homepage: https://dot.net/
+Installed-Size: 24912
+Maintainer: Ben Hutchison <ben@aldaviva.com>
+Package: aspnetcore-runtime-8.0
+Priority: optional
+Provides: aspnetcore-runtime-8.0-or-greater, aspnetcore-runtime-7.0-or-greater, aspnetcore-runtime-6.0-or-greater
+Section: devel
+Version: 8.0.8-0
+Filename: packages/aspnetcore-runtime-8.0.8-0-armhf.deb
+Size: 10598480
+SHA256: 83400e6c6105b4b9847c32331a77182716b965096d567e0476feef4697b1150e
 ```
 
 ## `InRelease`
