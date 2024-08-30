@@ -39,8 +39,8 @@ To make a Debian APT repository with one package, you need at least **3** files.
 <dt><a href="https://www.debian.org/doc/debian-policy/ch-controlfields.html#maintainer">Maintainer</a> ❗</dt><dd>Name and email address of a person who works on this package, in the form <code>Name &lt;name@email.com&gt;</code></dd>
 <dt><a href="https://www.debian.org/doc/debian-policy/ch-controlfields.html#package">Package</a> ❗</dt><dd>Name of the package. This is what users will type into <code>apt install</code>.</dd>
 <dt><a href="https://www.debian.org/doc/debian-policy/ch-archive.html#s-priorities">Priority</a></dt><dd>How important this package is to a functioning system, usually <code>optional</code></dd>
-<dt><a href="https://www.debian.org/doc/debian-policy/ch-relationships.html#virtual-packages-provides">Provides</a></dt><dd>Comma-separated list of virtual packages that this package implicity fulfills. This allows users or downstream packages to install or depend on one virtual package, and as long as you have installed any of the concrete packages that Provide it, the dependency will be fulfilled. Useful if there are multiple package names that provide different versions or alternatives of the same functionality.</dd>
-<dt><a href="https://packages.debian.org/unstable/">Section</a></dt><dd>A topic or theme of the package</dd>
+<dt><a href="https://www.debian.org/doc/debian-policy/ch-relationships.html#virtual-packages-provides">Provides</a></dt><dd>Comma-separated list of virtual packages that this package implicitly fulfills. This allows users or downstream packages to install or depend on one virtual package, and as long as you have installed any of the concrete packages that Provide it, the dependency will be fulfilled. Useful if there are multiple package names that provide different versions or alternatives of the same functionality.</dd>
+<dt><a href="https://www.debian.org/doc/debian-policy/ch-archive.html#s-subsections">Section</a></dt><dd>A topic or theme of the package. For a more up-to-date list than the Policy Manual, see the [official Debian section lists for different releases](https://packages.debian.org/stable/) (use the final URL path segment like <code>devel</code>, not the user-facing label like "Development").</dd>
 <dt><a href="https://www.debian.org/doc/debian-policy/ch-controlfields.html#version">Version</a> ❗</dt><dd>The version number of this build of the package</dd>
 </dl>
 
@@ -80,7 +80,7 @@ Version: 8.0.8-0
 
 
 ### Fields
-The entries in this text file are a superset of the control metadata text from each `.deb`package file, with three extra fields added per file.
+The entries in this text file are a superset of the control metadata text from each `.deb` package file, with three extra fields added per file.
 
 *❗ = required*
 
