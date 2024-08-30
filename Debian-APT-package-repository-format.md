@@ -64,6 +64,19 @@ Section: devel
 Version: 8.0.8-0
 ```
 
+### Verification
+After building a `.deb` file, you can verify it using official tools to see if it's valid, especially if you're getting errors.
+|command|description|
+|-|-|
+|`dpkg --info mypackage.deb`|show metadata of package file|
+|`dpkg --contents mypackage.deb`|list files to install|
+|`dpkg --unpack mypackage.deb outDir`|extract files to directory|
+|`dpkg-deb --raw-extract mypackage.deb outDir`|extract files and metadata to directory|
+|`dpkg --install mypackage.deb`|install|
+|`dpkg --status mypackage`|show metadata of installed package|
+|`dpkg --remove mypackage`|uninstall, retains configuration files|
+|`dpkg --purge mypackage`|uninstall, deletes configuration files|
+
 ## `Packages.gz`
 
 - Purpose: list all the control metadata files' contents for each `.deb` package file
@@ -224,7 +237,7 @@ To sign `InRelease` files, you need a PGP public and private keypair. You can ge
     ```
 1. If you use GnuPG to sign your `InRelease` files (`gpg --sign`), you don't have to export your private key.<br>
 If you need to use an external tool like [BouncyCastle](https://www.bouncycastle.org/documentation/documentation-c/), you can export the private key to a file for use in the external tool.<br>
-⚠ Do not share this file with anyone, or they could impersonate you with malicious software packages.
+⚠ Do not share this file with threat actors, or they could impersonate you and create malicious packages.
     ```sh
     gpg --export-secret-keys --armor $thumbprint > myrepo.priv.asc
     ```
