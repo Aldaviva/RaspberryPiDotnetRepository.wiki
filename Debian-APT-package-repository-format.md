@@ -225,3 +225,9 @@ Now you can install a package using its name.
 sudo apt update
 sudo apt install dotnet-runtime-8.0
 ```
+
+## References
+- [Debian Repository Format](https://wiki.debian.org/DebianRepository/Format)
+- [Binary packages](https://www.debian.org/doc/debian-policy/ch-binary.html)
+- [Control files and their fields](https://www.debian.org/doc/debian-policy/ch-controlfields.html)
+- [Declaring relationships between packages](https://www.debian.org/doc/debian-policy/ch-relationships.html)
