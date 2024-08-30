@@ -9,15 +9,18 @@ To make a Debian APT repository with one package, you need at least **3** files.
 - Purpose: contains files to install, scripts to run, and metadata for your package
 - Quantity: one per package, version, CPU architecture, and possibly Debian version if there are differences
 - Path: a `.deb` file in any subdirectory (possibly nested) of the repository's root directory, such as `packages` or `pool`
-- File type: AR archive (Common variant)
-- Archive contents
+- File type: [AR archive](https://en.wikipedia.org/wiki/Ar_(Unix)) (Common variant)
+- [Archive contents](https://en.wikipedia.org/wiki/Deb_(file_format))
     1. File `debian-binary`
-        - Contents: `2.0\n`
-    1. File `control.tar.gz`
+        - Contents: `2.0\n` (ASCII encoded)
+    1. File [`control.tar.gz`](https://en.wikipedia.org/wiki/Deb_(file_format)#Control_archive)
         - [`./control`](#control-package-metadata-file): text file containing the metadata for your package
         - `./conffiles`: text file that specifies which installed files in the package are configuration files, relevant during upgrades
+        - `./postinst` and other scripts to run at different lifecycles of the package installation
+        - The TAR archive can also be compressed with [XZ](https://arstechnica.com/security/2024/03/backdoor-found-in-widely-used-linux-utility-breaks-encrypted-ssh-connections/) or Zstd, instead of Gzip
     1. File `data.tar.gz`
-        - Contents: a TAR.GZ file that contains all the files to extract to disk when your package is installed. May contain symlinks, subdirectories, file permissions, owners, and groups.
+        - Contents: a Gzipped TAR archive that contains all the files to extract to disk when your package is installed. May contain symlinks, subdirectories, file permissions, owners, and groups.
+        - The TAR archive can also be compressed with [XZ](https://arstechnica.com/security/2024/03/backdoor-found-in-widely-used-linux-utility-breaks-encrypted-ssh-connections/), Bzip2, Zstd, or LZMA (Lzip), instead of Gzip
 
 ### `control` package metadata file
 - Purpose: This text file contains metadata about your package.
@@ -63,20 +66,21 @@ Version: 8.0.8-0
 
 ## `Packages.gz`
 
-- Purpose: list all the control metadata files' contents for each package
+- Purpose: list all the control metadata files' contents for each `.deb` package file
 - Quantity: one per Debian version, CPU architecture, and component (`main`)
-- Path: `dists/$dist/$component/$arch/Packages.gz`
-    - `$dist` = Debian major version distribution, suite, or codename, such as `bookworm`, `bullseye`, `stable`, or `oldstable`
+- Path: `dists/$distribution/$component/$arch/Packages.gz`
+    - `$distribution` = Debian major version distribution, suite, or codename, such as `bookworm`, `bullseye`, `stable`, or `oldstable`
     - `$component` = usually `main`
     - `$arch` = CPU architecture, like `armhf`
 - Format: blank line separated strings (two linefeeds between each entry)
 - File type: Gzipped plaintext
+    - Can also be compressed with [XZ](https://arstechnica.com/security/2024/03/backdoor-found-in-widely-used-linux-utility-breaks-encrypted-ssh-connections/), Bzip2, or LZMA
 - Recommended additional files for older clients
     - `Packages`: this file but not Gzipped (if this file exists, it must also appear in [`InRelease`](#inrelease))
 
 
 ### Fields
-The entries in this text file are a superset of the control metadata text from each package, with three extra fields added per file.
+The entries in this text file are a superset of the control metadata text from each `.deb`package file, with three extra fields added per file.
 
 *❗ = required*
 
@@ -114,8 +118,8 @@ SHA256: 96b9391674b36ddb5c9a3367058c6fd7c31501c336727cc95f3d014fedda4586
 
 - Purpose: list and hash the [per-architecture package metadata lists](#packagesgz) for a given Debian version
 - Quantity: one per Debian major version
-- Path: `dists/$dist/InRelease`
-    - `$dist` = Debian major version distribution, suite, or codename, such as `bookworm`, `bullseye`, `stable`, or `oldstable`
+- Path: `dists/$distribution/InRelease`
+    - `$distribution` = Debian major version distribution, suite, or codename, such as `bookworm`, `bullseye`, `stable`, or `oldstable`
 - Format: linefeed-separated list of key-value pairs, where keys and values are separated by `: `
 - File type: plaintext
     - [PGP](#pgp-signing) clearsigned using `gpg --sign --clearsign --armor` (file contents are wrapped inline with a PGP signature)
@@ -209,7 +213,11 @@ To back up and restore your GPG keys, see [How to Backup and Restore Your GPG Ke
 
 ## Installation
 ### Repository
-To add this repository to a Debian installation so that you can install packages from it, create a new text file `/etc/apt/sources.list.d/myrepo.list` with the following example contents
+To add this repository to a Debian installation so that you can install packages from it, create a new text file `/etc/apt/sources.list.d/myrepo.list` with the following format.
+```text
+deb $repoBaseUrl $distribution $component
+```
+For example,
 ```text
 deb http://domain.com/path/to/repo bookworm main
 ```
@@ -217,7 +225,7 @@ deb http://domain.com/path/to/repo bookworm main
 ### PGP public key
 To add the [public PGP key](#pgp-signing) that signs this repository, download the binary DER-encoded public key file to `/etc/apt/trusted.gpg.d/myrepo.gpg`.
 
-If you use a PEM-encoded ASCII public key, APT will throw an error, so make sure the key is exported in DER format.
+If you use a PEM-encoded ASCII-armored public key, APT will throw an error, so make sure the key is exported in DER format (without the `--armor` argument).
 
 ### Install packages
 Now you can install a package using its name.
