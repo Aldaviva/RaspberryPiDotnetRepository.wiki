@@ -68,14 +68,14 @@ Version: 8.0.8-0
 After building a `.deb` file, you can verify it using official tools to see if it's valid, especially if you're getting errors.
 |command|description|
 |-|-|
-|`dpkg --info mypackage.deb`|show metadata of package file|
-|`dpkg --contents mypackage.deb`|list files to install|
-|`dpkg --unpack mypackage.deb outDir`|extract files to directory|
-|`dpkg-deb --raw-extract mypackage.deb outDir`|extract files and metadata to directory|
-|`dpkg --install mypackage.deb`|install|
-|`dpkg --status mypackage`|show metadata of installed package|
-|`dpkg --remove mypackage`|uninstall, retains configuration files|
-|`dpkg --purge mypackage`|uninstall, deletes configuration files|
+|`dpkg --info dotnet-runtime-8.0.8-0-armhf.deb`|show metadata of package file|
+|`dpkg --contents dotnet-runtime-8.0.8-0-armhf.deb`|list files to install|
+|`dpkg --unpack dotnet-runtime-8.0.8-0-armhf.deb outDir`|extract files to directory|
+|`dpkg-deb --raw-extract dotnet-runtime-8.0.8-0-armhf.deb outDir`|extract files and metadata to directory|
+|`dpkg --install dotnet-runtime-8.0.8-0-armhf.deb`|install|
+|`dpkg --status dotnet-runtime-8.0`|show metadata of installed package|
+|`dpkg --remove dotnet-runtime-8.0`|uninstall, retains configuration files|
+|`dpkg --purge dotnet-runtime-8.0`|uninstall, deletes configuration files|
 
 ## `Packages.gz`
 
