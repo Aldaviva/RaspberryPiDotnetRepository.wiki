@@ -238,7 +238,7 @@ To sign `InRelease` files, you need a PGP public and private keypair. You can ge
     ```
 1. If you use GnuPG to sign your `InRelease` files (`gpg --sign`), you don't have to export your private key.<br>
 If you need to use an external tool like [BouncyCastle](https://www.bouncycastle.org/documentation/documentation-c/), you can export the private key to a file for use in the external tool.<br>
-⚠ Do not share this file with threat actors, or they could impersonate you and create malicious packages.
+⚠ Do not share this file with ❝threat actors,❞ or they could impersonate you and create malicious packages.
     ```sh
     gpg --export-secret-keys --armor $thumbprint > myrepo.priv.asc
     ```
@@ -255,17 +255,90 @@ For example,
 ```text
 deb http://domain.com/path/to/repo bookworm main
 ```
+`/path/to/repo` should be the parent directory of `dists`. This tells `apt` where to download the [`InRelease`](#inrelease) file for your Debian version (it will automatically construct the full URL with `/dists/`).
 
 ### PGP public key
 To add the [public PGP key](#pgp-signing) that signs this repository, download the binary DER-encoded public key file to `/etc/apt/trusted.gpg.d/myrepo.gpg`.
 
-If you use a PEM-encoded ASCII-armored public key, APT will throw an error, so make sure the key is exported in DER format (without the `--armor` argument).
+If you use a PEM-encoded ASCII-armored public key, some versions of APT will throw an error, so make sure the key is exported in DER format (without the `--armor` argument).
 
 ### Install packages
 Now you can install a package using its name.
 ```sh
 sudo apt update
 sudo apt install dotnet-runtime-8.0
+```
+
+## Complete repository structure example
+[`https://raspbian.aldaviva.com/`](https://raspbian.aldaviva.com/)
+```text
+│ 📄 aldaviva.gpg.key
+│ 📄 readme
+├─📁 dists
+│  ├─📁 bookworm
+│  │  │ 📄 InRelease
+│  │  │ 📄 Release
+│  │  │ 📄 Release.gpg
+│  │  └─📁 main
+│  │     ├─📁 binary-arm64
+│  │     │    📄 Packages
+│  │     │    📄 Packages.gz
+│  │     └─📁 binary-armhf
+│  │          📄 Packages
+│  │          📄 Packages.gz
+│  ├─📁 bullseye
+│  │  │ 📄 InRelease
+│  │  │ 📄 Release
+│  │  │ 📄 Release.gpg
+│  │  └─📁 main
+│  │     ├─📁 binary-arm64
+│  │     │    📄 Packages
+│  │     │    📄 Packages.gz
+│  │     └─📁 binary-armhf
+│  │          📄 Packages
+│  │          📄 Packages.gz
+│  └─📁 buster
+│     │ 📄 InRelease
+│     │ 📄 Release
+│     │ 📄 Release.gpg
+│     └─📁 main
+│        ├─📁 binary-arm64
+│        │    📄 Packages
+│        │    📄 Packages.gz
+│        └─📁 binary-armhf
+│             📄 Packages
+│             📄 Packages.gz
+└─📁 packages
+     📄 aspnetcore-runtime-6.0.33-0-arm64.deb
+     📄 aspnetcore-runtime-6.0.33-0-armhf.deb
+     📄 aspnetcore-runtime-7.0.20-0-arm64.deb
+     📄 aspnetcore-runtime-7.0.20-0-armhf.deb
+     📄 aspnetcore-runtime-8.0-0-latest-lts.deb
+     📄 aspnetcore-runtime-8.0-0-latest.deb
+     📄 aspnetcore-runtime-8.0.8-0-arm64.deb
+     📄 aspnetcore-runtime-8.0.8-0-armhf.deb
+     📄 dotnet-cli-6.0.33-0-arm64.deb
+     📄 dotnet-cli-6.0.33-0-armhf.deb
+     📄 dotnet-cli-7.0.20-0-arm64.deb
+     📄 dotnet-cli-7.0.20-0-armhf.deb
+     📄 dotnet-cli-8.0.8-0-arm64.deb
+     📄 dotnet-cli-8.0.8-0-armhf.deb
+     📄 dotnet-runtime-6.0.33-0-arm64.deb
+     📄 dotnet-runtime-6.0.33-0-armhf.deb
+     📄 dotnet-runtime-7.0.20-0-arm64.deb
+     📄 dotnet-runtime-7.0.20-0-armhf.deb
+     📄 dotnet-runtime-8.0-0-latest-lts.deb
+     📄 dotnet-runtime-8.0-0-latest.deb
+     📄 dotnet-runtime-8.0.8-0-arm64.deb
+     📄 dotnet-runtime-8.0.8-0-armhf.deb
+     📄 dotnet-sdk-6.0.425-0-arm64.deb
+     📄 dotnet-sdk-6.0.425-0-armhf.deb
+     📄 dotnet-sdk-7.0.410-0-arm64.deb
+     📄 dotnet-sdk-7.0.410-0-armhf.deb
+     📄 dotnet-sdk-8.0-0-latest-lts.deb
+     📄 dotnet-sdk-8.0-0-latest.deb
+     📄 dotnet-sdk-8.0.401-0-arm64.deb
+     📄 dotnet-sdk-8.0.401-0-armhf.deb
 ```
 
 ## References
