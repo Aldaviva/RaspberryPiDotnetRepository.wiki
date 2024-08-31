@@ -3,7 +3,7 @@ To make a Debian APT repository with one package, you need at least **3** files.
 - [`.deb`](#deb) (e.g. `packages/dotnet-runtime-8.0.8-0-armhf.deb`)<br>↑ refers to
 - [`Packages.gz`](#packagesgz) (e.g. `dists/bookworm/main/binary-armhf/Packages.gz`)<br>↑ refers to
 - [`InRelease`](#inrelease) (e.g. `dists/bookworm/InRelease`)<br>↑ downloads
-- `apt-get`
+- [`apt-get`](#installation)
 
 ## `.deb`
 
