@@ -238,7 +238,7 @@ To sign `InRelease` files, you need a PGP public and private keypair. You can ge
     ```
 1. If you use GnuPG to sign your `InRelease` files (`gpg --sign`), you don't have to export your private key.<br>
 If you need to use an external tool like [BouncyCastle](https://www.bouncycastle.org/documentation/documentation-c/), you can export the private key to a file for use in the external tool.<br>
-⚠ Do not share this file with ❝threat actors,❞ or they could impersonate you and create malicious packages.
+⚠ Do not share this file with ❝threat actors❞ or else they could impersonate you and create malicious packages.
     ```sh
     gpg --export-secret-keys --armor $thumbprint > myrepo.priv.asc
     ```
