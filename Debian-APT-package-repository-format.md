@@ -1,3 +1,5 @@
+*This document describes how developers can create new Debian packages and repositories. It is not needed if you only want to install existing packages from a repository, such as the [Raspberry Pi OS .NET APT Package Repository](https://github.com/Aldaviva/RaspberryPiDotnetRepository?tab=readme-ov-file#readme).*
+
 To make a Debian APT repository with one package, you need at least **3** files. In this example, the package is named `dotnet-runtime-8.0` with version `8.0.8-0`, and it targets Debian 12 Bookworm on 32-bit ARM CPUs.
 
 - [`.deb`](#deb) (e.g. `packages/dotnet-runtime-8.0.8-0-armhf.deb`)<br>↑ refers to
