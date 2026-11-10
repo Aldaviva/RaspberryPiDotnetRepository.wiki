@@ -103,7 +103,7 @@ The entries in this text file are a superset of the control metadata text from e
 <dl>
 <dt><a href="#control-package-metadata-file">All fields from <code>control</code></a> ❗</dt><dd>Include all of the fields from <a href="#control-package-metadata-file"><code>./control</code></a> inside each <code>.deb</code> file's <code>control.tar.gz</code></dd>
 <dt><a href="https://wiki.debian.org/DebianRepository/Format#Filename">Filename</a> ❗</dt><dd>Path to the <code>.deb</code> file, relative to the repository root, separated by forward slashes (such as <code>packages/dotnet-runtime-8.0.8-0-armhf.deb</code>)</dd>
-<dt><a href="https://wiki.debian.org/DebianRepository/Format#Size.2C_MD5sum.2C_SHA1.2C_SHA256.2C_SHA512">SHA256</a> ❗</dt><dd>Lowercase SHA-256 hash of the <code>.deb</code> file</dd>
+<dt><a href="https://wiki.debian.org/DebianRepository/Format#Size.2C_MD5sum.2C_SHA1.2C_SHA256.2C_SHA512">SHA256</a> ❗</dt><dd>Lowercase hexadecimal SHA-256 hash of the <code>.deb</code> file</dd>
 <dt><a href="https://wiki.debian.org/DebianRepository/Format#Size.2C_MD5sum.2C_SHA1.2C_SHA256.2C_SHA512">Size</a> ❗</dt><dd>File size of the <code>.deb</code> file, in bytes, with no separators (unlike <code>Installed-Size</code>, which is in kilobytes)</dd>
 </dl>
 
@@ -177,7 +177,7 @@ SHA256: 83400e6c6105b4b9847c32331a77182716b965096d567e0476feef4697b1150e
 <dt><a href="https://wiki.debian.org/DebianRepository/Format#MD5Sum.2C_SHA1.2C_SHA256">SHA256</a> ❗</dt><dd>List of per-architecture package list files for this Debian version (<code>Packages[.gz]</code>) on separate lines, in the following format (there is a leading space on each line). If <code>Packages.gz</code> and <code>Packages</code> both exist, they must each be listed on their own lines.
     <pre> $hash $size $path</pre>
     <dl>
-        <dt><code>$hash</code> ❗</dt><dd>Lowercase SHA-256 hash of a <code>Packages[.gz]</code> package list file that targets this Debian version</dd>
+        <dt><code>$hash</code> ❗</dt><dd>Lowercase hexadecimal SHA-256 hash of a <code>Packages[.gz]</code> package list file that targets this Debian version</dd>
         <dt><code>$size</code> ❗</dt><dd>Number of bytes of the package list file, without separators</dd>
         <dt><code>$path</code> ❗</dt><dd>Path to the package list file, relative to this <code>InRelease</code> file, using forward slash separators.</dd>
     </dl>
