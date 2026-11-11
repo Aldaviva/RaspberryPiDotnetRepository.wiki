@@ -73,7 +73,7 @@ After building a `.deb` file, you can verify it using official tools to see if i
 |-|-|
 |`dpkg --info dotnet-runtime-8.0.8-0-armhf.deb`|show metadata of package file|
 |`dpkg --contents dotnet-runtime-8.0.8-0-armhf.deb`|list files to install|
-|`dpkg --unpack dotnet-runtime-8.0.8-0-armhf.deb outDir`|extract files to directory|
+|`dpkg --extract dotnet-runtime-8.0.8-0-armhf.deb outDir`|extract files to directory|
 |`dpkg-deb --raw-extract dotnet-runtime-8.0.8-0-armhf.deb outDir`|extract files and metadata to directory|
 |`dpkg --install dotnet-runtime-8.0.8-0-armhf.deb`|install|
 |`dpkg --status dotnet-runtime-8.0`|show metadata of installed package|
